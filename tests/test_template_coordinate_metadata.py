@@ -5,6 +5,43 @@ import xarray as xr
 from zarrio import ZarrConverter
 
 
+def test_create_hindcast_template_supports_unlabeled_time_dimension():
+    template = xr.Dataset(
+        {"hs": (("time", "x"), np.ones((1, 2), dtype=np.float32))},
+        coords={"x": [0, 1]},
+    )
+
+    archive = ZarrConverter()._create_hindcast_template(
+        template,
+        global_start="2023-01-01",
+        global_end="2023-01-03",
+        freq="1D",
+    )
+
+    assert archive.sizes["time"] == 3
+    assert archive.hs.dims == ("time", "x")
+    np.testing.assert_array_equal(archive.time.values, np.arange(3))
+
+
+def test_create_hindcast_template_copies_time_coordinate_attrs_and_encoding():
+    template = xr.Dataset(
+        {"hs": (("time",), np.ones(1, dtype=np.float32))},
+        coords={"time": ("time", pd.date_range("2023-01-01", periods=1))},
+    )
+    template.time.attrs["standard_name"] = "time"
+    template.time.encoding["calendar"] = "proleptic_gregorian"
+
+    archive = ZarrConverter()._create_hindcast_template(
+        template,
+        global_start="2023-01-01",
+        global_end="2023-01-03",
+        freq="1D",
+    )
+
+    assert archive.time.attrs == {"standard_name": "time"}
+    assert archive.time.encoding["calendar"] == "proleptic_gregorian"
+
+
 def test_create_template_and_write_regions_preserve_coordinate_metadata(tmp_path):
     times = pd.date_range("2023-01-01", periods=4, freq="h")
     lat = np.array([[52.0, 52.1], [52.2, 52.3]])
