@@ -613,8 +613,11 @@ class ZarrConverter:
         # First, copy coordinate variables
         for coord_name in template_ds.coords:
             if coord_name == self.config.time.dim:
-                # Replace time coordinate with full range
-                template_archive.coords[coord_name] = full_time
+                # Replace time coordinate with full range while preserving CF metadata.
+                template_archive.coords[coord_name] = xr.DataArray(
+                    full_time,
+                    dims=(coord_name,),
+                )
             else:
                 # Keep other coordinates as they are
                 template_archive.coords[coord_name] = template_ds.coords[coord_name]
@@ -630,8 +633,9 @@ class ZarrConverter:
             # Process each dimension
             for i, dim in enumerate(dims):
                 if dim == self.config.time.dim:
-                    # Use full time range
-                    coords[dim] = full_time
+                    # An unlabeled time dimension has no coordinate to reuse.
+                    if dim in template_archive.coords:
+                        coords[dim] = template_archive.coords[dim]
                     shape.append(len(full_time))
                 else:
                     # Use original coordinate
@@ -660,6 +664,15 @@ class ZarrConverter:
             template_archive[var_name] = xr.DataArray(
                 data=data, coords=coords, dims=dims, attrs=var.attrs
             )
+
+        if (
+            self.config.time.dim in template_archive.coords
+            and self.config.time.dim in template_ds.coords
+        ):
+            time_coord = template_archive.coords[self.config.time.dim]
+            source_time_coord = template_ds.coords[self.config.time.dim]
+            time_coord.attrs.update(source_time_coord.attrs)
+            time_coord.encoding.update(source_time_coord.encoding)
 
         return template_archive
 

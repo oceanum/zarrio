@@ -66,6 +66,7 @@ def test_convert_with_group(converter_with_group):
         patch.object(converter, "_open_dataset") as mock_open,
         patch.object(converter, "_process_dataset", return_value=Mock()),
         patch.object(converter, "_setup_encoding", return_value={}),
+        patch.object(converter, "_update_datamesh_metadata"),
         patch("xarray.Dataset.to_zarr") as mock_to_zarr,
     ):
         mock_store = Mock()
@@ -157,6 +158,7 @@ def test_nested_group_path(converter_with_group):
         patch.object(converter, "_open_dataset") as mock_open,
         patch.object(converter, "_process_dataset", return_value=Mock()),
         patch.object(converter, "_setup_encoding", return_value={}),
+        patch.object(converter, "_update_datamesh_metadata"),
         patch("xarray.Dataset.to_zarr") as mock_to_zarr,
     ):
         mock_store = Mock()
