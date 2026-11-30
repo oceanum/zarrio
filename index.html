@@ -618,7 +618,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">zarrio</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_to_zarr</span>
 
 <span class="c1"># Convert NetCDF to Zarr</span>
-<span class="n">convert_to_zarr</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<span class="n">convert_to_zarr</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Advanced conversion with configuration:</p>
@@ -629,11 +629,11 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 <span class="n">config</span> <span class="o">=</span> <span class="n">ZarrConverterConfig</span><span class="p">(</span>
     <span class="n">chunking</span><span class="o">=</span><span class="n">ChunkingConfig</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">lon</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>
     <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
-    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Demo dataset&quot;</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;zarrio&quot;</span><span class="p">}</span>
+    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Demo dataset"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"zarrio"</span><span class="p">}</span>
 <span class="p">)</span>
 
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Command-line interface:</p>
@@ -641,7 +641,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr
 
 <span class="c1"># Convert with chunking</span>
-zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr<span class="w"> </span>--chunking<span class="w"> </span><span class="s2">&quot;time:100,lat:50,lon:100&quot;</span>
+zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr<span class="w"> </span>--chunking<span class="w"> </span><span class="s2">"time:100,lat:50,lon:100"</span>
 
 <span class="c1"># Convert with data packing</span>
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr<span class="w"> </span>--packing<span class="w"> </span>--packing-bits<span class="w"> </span><span class="m">16</span>
@@ -670,9 +670,9 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <span class="c1"># Programmatic configuration with validation</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">ZarrConverterConfig</span><span class="p">(</span>
     <span class="n">chunking</span><span class="o">=</span><span class="n">ChunkingConfig</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">lon</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>
-    <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">),</span>
+    <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">),</span>
     <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
-    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Demo dataset&quot;</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;zarrio&quot;</span><span class="p">}</span>
+    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Demo dataset"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">:</span> <span class="s2">"zarrio"</span><span class="p">}</span>
 <span class="p">)</span>
 
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
@@ -704,8 +704,8 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load from YAML file</span>
-<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">&quot;config.yaml&quot;</span><span class="p">)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -718,9 +718,9 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <p>When no chunking is specified, zarrio automatically analyzes the dataset and provides recommendations:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># No chunking specified - automatic analysis</span>
 <span class="n">convert_to_zarr</span><span class="p">(</span>
-    <span class="s2">&quot;climate_data.nc&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;climate_data.zarr&quot;</span><span class="p">,</span>
-    <span class="n">access_pattern</span><span class="o">=</span><span class="s2">&quot;balanced&quot;</span>  <span class="c1"># Optimize for mixed workloads</span>
+    <span class="s2">"climate_data.nc"</span><span class="p">,</span>
+    <span class="s2">"climate_data.zarr"</span><span class="p">,</span>
+    <span class="n">access_pattern</span><span class="o">=</span><span class="s2">"balanced"</span>  <span class="c1"># Optimize for mixed workloads</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -757,12 +757,12 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">zarrio.missing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MissingDataHandler</span>
 
 <span class="n">handler</span> <span class="o">=</span> <span class="n">MissingDataHandler</span><span class="p">(</span>
-    <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">&quot;all&quot;</span><span class="p">,</span>  <span class="c1"># Check all variables</span>
+    <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>  <span class="c1"># Check all variables</span>
     <span class="n">retries_on_missing</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>     <span class="c1"># Enable 3 retries</span>
-    <span class="n">time_dim</span><span class="o">=</span><span class="s2">&quot;time&quot;</span>
+    <span class="n">time_dim</span><span class="o">=</span><span class="s2">"time"</span>
 <span class="p">)</span>
 
-<span class="n">has_missing</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">has_missing</span><span class="p">(</span><span class="s2">&quot;archive.zarr&quot;</span><span class="p">,</span> <span class="n">input_dataset</span><span class="p">)</span>
+<span class="n">has_missing</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">has_missing</span><span class="p">(</span><span class="s2">"archive.zarr"</span><span class="p">,</span> <span class="n">input_dataset</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -771,7 +771,7 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <p>When missing data is detected, automatically retry with exponential backoff:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Handle missing data with retry logic</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">handle_missing_data</span><span class="p">(</span>
-    <span class="n">zarr_path</span><span class="o">=</span><span class="s2">&quot;archive.zarr&quot;</span><span class="p">,</span>
+    <span class="n">zarr_path</span><span class="o">=</span><span class="s2">"archive.zarr"</span><span class="p">,</span>
     <span class="n">input_dataset</span><span class="o">=</span><span class="n">input_dataset</span><span class="p">,</span>
     <span class="n">region</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">write_func</span><span class="o">=</span><span class="n">write_function</span><span class="p">,</span>  <span class="c1"># Function to retry</span>
@@ -800,7 +800,7 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data.nc<span c
 <h3>Configuration File Support<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># config.yaml with retry logic</span>
 <span class="nt">missing_data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">check_vars</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;all&quot;</span>
+<span class="w">  </span><span class="nt">check_vars</span><span class="p">:</span><span class="w"> </span><span class="s">"all"</span>
 <span class="w">  </span><span class="nt">retries_on_missing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">  </span><span class="nt">missing_check_vars</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature</span>
@@ -808,8 +808,8 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data.nc<span c
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load from YAML file</span>
-<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">&quot;config.yaml&quot;</span><span class="p">)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

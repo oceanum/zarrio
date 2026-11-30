@@ -580,8 +580,8 @@
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
     <span class="n">manual_ranges</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span>
-        <span class="s2">&quot;pressure&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">90000</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">110000</span><span class="p">}</span>
+        <span class="s2">"temperature"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span>
+        <span class="s2">"pressure"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mi">90000</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">110000</span><span class="p">}</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -608,9 +608,9 @@
 <span class="n">packing</span> <span class="o">=</span> <span class="n">PackingConfig</span><span class="p">(</span>
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
-    <span class="n">manual_ranges</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">}},</span>
+    <span class="n">manual_ranges</span><span class="o">=</span><span class="p">{</span><span class="s2">"temperature"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">50</span><span class="p">}},</span>
     <span class="n">check_range_exceeded</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">range_exceeded_action</span><span class="o">=</span><span class="s2">&quot;error&quot;</span>  <span class="c1"># or &quot;warn&quot; or &quot;ignore&quot;</span>
+    <span class="n">range_exceeded_action</span><span class="o">=</span><span class="s2">"error"</span>  <span class="c1"># or "warn" or "ignore"</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -624,28 +624,28 @@
 
 <span class="c1"># Basic packing</span>
 <span class="n">convert_to_zarr</span><span class="p">(</span>
-    <span class="s2">&quot;input.nc&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output.zarr&quot;</span><span class="p">,</span>
+    <span class="s2">"input.nc"</span><span class="p">,</span>
+    <span class="s2">"output.zarr"</span><span class="p">,</span>
     <span class="n">packing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">packing_bits</span><span class="o">=</span><span class="mi">16</span>
 <span class="p">)</span>
 
 <span class="c1"># Packing with manual ranges</span>
 <span class="n">convert_to_zarr</span><span class="p">(</span>
-    <span class="s2">&quot;input.nc&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output.zarr&quot;</span><span class="p">,</span>
+    <span class="s2">"input.nc"</span><span class="p">,</span>
+    <span class="s2">"output.zarr"</span><span class="p">,</span>
     <span class="n">packing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">packing_bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
     <span class="n">packing_manual_ranges</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span>
-        <span class="s2">&quot;pressure&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="mi">90000</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">110000</span><span class="p">}</span>
+        <span class="s2">"temperature"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">50</span><span class="p">},</span>
+        <span class="s2">"pressure"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="mi">90000</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">110000</span><span class="p">}</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Packing with automatic range calculation</span>
 <span class="n">convert_to_zarr</span><span class="p">(</span>
-    <span class="s2">&quot;input.nc&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;output.zarr&quot;</span><span class="p">,</span>
+    <span class="s2">"input.nc"</span><span class="p">,</span>
+    <span class="s2">"output.zarr"</span><span class="p">,</span>
     <span class="n">packing</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">packing_bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
     <span class="n">packing_auto_buffer_factor</span><span class="o">=</span><span class="mf">0.05</span>
@@ -663,12 +663,12 @@
     <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
     <span class="n">manual_ranges</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;min&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">}</span>
+        <span class="s2">"temperature"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"min"</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">:</span> <span class="mi">50</span><span class="p">}</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span><span class="n">packing</span><span class="o">=</span><span class="n">packing_config</span><span class="p">)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;output.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -679,7 +679,7 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 
 <span class="c1"># Packing with manual ranges</span>
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr<span class="w"> </span>--packing<span class="w"> </span><span class="se">\\</span>
-<span class="w">    </span>--packing-manual-ranges<span class="w"> </span><span class="s1">&#39;{&quot;temperature&quot;: {&quot;min&quot;: -50, &quot;max&quot;: 50}}&#39;</span>
+<span class="w">    </span>--packing-manual-ranges<span class="w"> </span><span class="s1">'{"temperature": {"min": -50, "max": 50}}'</span>
 
 <span class="c1"># Packing with automatic range calculation</span>
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>output.zarr<span class="w"> </span>--packing<span class="w"> </span><span class="se">\\</span>
@@ -708,18 +708,18 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 </div>
 <p>JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;packing&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;bits&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;manual_ranges&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;temperature&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;min&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">-50</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;max&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">  </span><span class="nt">"packing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"manual_ranges"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">-50</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;auto_buffer_factor&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;check_range_exceeded&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;range_exceeded_action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;warn&quot;</span>
+<span class="w">    </span><span class="nt">"auto_buffer_factor"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"check_range_exceeded"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"range_exceeded_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warn"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>

@@ -546,17 +546,17 @@
 
 <span class="c1"># Create converter</span>
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span>
-    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
-    <span class="n">compression</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">,</span>
+    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="n">compression</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">,</span>
     <span class="n">packing</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 
 <span class="c1"># Create template covering full time range</span>
 <span class="n">converter</span><span class="o">.</span><span class="n">create_template</span><span class="p">(</span>
     <span class="n">template_dataset</span><span class="o">=</span><span class="n">template_ds</span><span class="p">,</span>
-    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;archive.zarr&quot;</span><span class="p">,</span>
-    <span class="n">global_start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span>
-    <span class="n">global_end</span><span class="o">=</span><span class="s2">&quot;2023-12-31&quot;</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="s2">"archive.zarr"</span><span class="p">,</span>
+    <span class="n">global_start</span><span class="o">=</span><span class="s2">"2020-01-01"</span><span class="p">,</span>
+    <span class="n">global_end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">,</span>
     <span class="n">compute</span><span class="o">=</span><span class="kc">False</span>  <span class="c1"># Metadata only, no data computation</span>
 <span class="p">)</span>
 </pre></div>
@@ -580,10 +580,10 @@
 <h2>Region Writing<a class="headerlink" href="#region-writing" title="Link to this heading">#</a></h2>
 <p>After creating the template, you can write data from individual NetCDF files to specific regions:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write regions in parallel processes</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2020.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>  <span class="c1"># Process 1</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2021.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>  <span class="c1"># Process 2</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2022.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>  <span class="c1"># Process 3</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2023.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>  <span class="c1"># Process 4</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2020.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>  <span class="c1"># Process 1</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2021.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>  <span class="c1"># Process 2</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2022.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>  <span class="c1"># Process 3</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2023.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>  <span class="c1"># Process 4</span>
 </pre></div>
 </div>
 <p>Each process works independently on different files, writing to different regions of the same Zarr archive.</p>
@@ -592,7 +592,7 @@
 <h2>Automatic Region Determination<a class="headerlink" href="#automatic-region-determination" title="Link to this heading">#</a></h2>
 <p>zarrio can automatically determine the region for writing based on the time coordinates in the source file:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># No region specified - automatically determined</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2020.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2020.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The system compares the time range in the source file with the time coordinates in the existing Zarr archive and determines where the data should be written.</p>
@@ -601,8 +601,8 @@
 <h2>Manual Region Specification<a class="headerlink" href="#manual-region-specification" title="Link to this heading">#</a></h2>
 <p>You can also specify regions manually:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Manual region specification</span>
-<span class="n">region</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span> <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">)}</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="n">region</span><span class="p">)</span>
+<span class="n">region</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="s2">"lat"</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span> <span class="s2">"lon"</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">)}</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="n">region</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -644,45 +644,45 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data_2023.nc<s
 <span class="kn">from</span><span class="w"> </span><span class="nn">zarrio</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZarrConverter</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">process_file</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process a single NetCDF file.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Process a single NetCDF file."""</span>
     <span class="n">input_file</span><span class="p">,</span> <span class="n">zarr_path</span> <span class="o">=</span> <span class="n">args</span>
 
     <span class="c1"># Create converter for this process</span>
     <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span>
-        <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
-        <span class="n">compression</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">,</span>
+        <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+        <span class="n">compression</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">,</span>
         <span class="n">packing</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
 
     <span class="c1"># Write region</span>
     <span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">zarr_path</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Processed </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Processed </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">"</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">parallel_processing_example</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Example of parallel processing workflow.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Example of parallel processing workflow."""</span>
     <span class="c1"># 1. Create template</span>
     <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">()</span>
     <span class="n">converter</span><span class="o">.</span><span class="n">create_template</span><span class="p">(</span>
         <span class="n">template_dataset</span><span class="o">=</span><span class="n">template_ds</span><span class="p">,</span>
-        <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;large_archive.zarr&quot;</span><span class="p">,</span>
-        <span class="n">global_start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span>
-        <span class="n">global_end</span><span class="o">=</span><span class="s2">&quot;2023-12-31&quot;</span><span class="p">,</span>
+        <span class="n">output_path</span><span class="o">=</span><span class="s2">"large_archive.zarr"</span><span class="p">,</span>
+        <span class="n">global_start</span><span class="o">=</span><span class="s2">"2020-01-01"</span><span class="p">,</span>
+        <span class="n">global_end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">,</span>
         <span class="n">compute</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
 
     <span class="c1"># 2. Prepare file list</span>
     <span class="n">netcdf_files</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;data_2020_001.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;data_2020_002.nc&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="s2">&quot;data_2023_365.nc&quot;</span>
+        <span class="s2">"data_2020_001.nc"</span><span class="p">,</span> <span class="s2">"data_2020_002.nc"</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="s2">"data_2023_365.nc"</span>
     <span class="p">]</span>
-    <span class="n">zarr_path</span> <span class="o">=</span> <span class="s2">&quot;large_archive.zarr&quot;</span>
+    <span class="n">zarr_path</span> <span class="o">=</span> <span class="s2">"large_archive.zarr"</span>
 
     <span class="c1"># 3. Process files in parallel</span>
     <span class="k">with</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">processes</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
         <span class="n">args_list</span> <span class="o">=</span> <span class="p">[(</span><span class="n">nc_file</span><span class="p">,</span> <span class="n">zarr_path</span><span class="p">)</span> <span class="k">for</span> <span class="n">nc_file</span> <span class="ow">in</span> <span class="n">netcdf_files</span><span class="p">]</span>
         <span class="n">results</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">process_file</span><span class="p">,</span> <span class="n">args_list</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;All files processed successfully!&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"All files processed successfully!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -731,7 +731,7 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <span class="kn">from</span><span class="w"> </span><span class="nn">zarrio.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZarrConverterConfig</span><span class="p">,</span> <span class="n">ChunkingConfig</span><span class="p">,</span> <span class="n">CompressionConfig</span><span class="p">,</span> <span class="n">PackingConfig</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">robust_process_file</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process a single NetCDF file with error handling.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Process a single NetCDF file with error handling."""</span>
     <span class="n">input_file</span><span class="p">,</span> <span class="n">zarr_path</span> <span class="o">=</span> <span class="n">args</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -739,24 +739,24 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
         <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span>
             <span class="n">config</span><span class="o">=</span><span class="n">ZarrConverterConfig</span><span class="p">(</span>
                 <span class="n">chunking</span><span class="o">=</span><span class="n">ChunkingConfig</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">lon</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>
-                <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">),</span>
+                <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">),</span>
                 <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
                 <span class="n">retries_on_missing</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>  <span class="c1"># Retry up to 3 times</span>
-                <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">&quot;all&quot;</span>
+                <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">"all"</span>
             <span class="p">)</span>
         <span class="p">)</span>
 
         <span class="c1"># Write region with retry logic</span>
         <span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">zarr_path</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Successfully processed </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Successfully processed </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="k">except</span> <span class="n">RetryLimitExceededError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Failed after retries: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Failed after retries: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">except</span> <span class="n">ConversionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Conversion failed: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Conversion failed: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Unexpected error: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Unexpected error: </span><span class="si">{</span><span class="n">input_file</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
 </pre></div>
 </div>
 </section>
@@ -768,12 +768,12 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <span class="c1"># Setup logging</span>
 <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
     <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
-    <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">&quot;</span>
+    <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">"</span>
 <span class="p">)</span>
 
 <span class="c1"># Each process will log its activities</span>
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">()</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The logs will show:
@@ -796,7 +796,7 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <section id="example-with-validation">
 <h3>Example with Validation:<a class="headerlink" href="#example-with-validation" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">validate_final_archive</span><span class="p">(</span><span class="n">zarr_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate the final archive after parallel processing.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Validate the final archive after parallel processing."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -806,34 +806,34 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
         <span class="c1"># Check time range</span>
         <span class="n">start_time</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">to_index</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">end_time</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">to_index</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Archive time range: </span><span class="si">{</span><span class="n">start_time</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end_time</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Archive time range: </span><span class="si">{</span><span class="n">start_time</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">end_time</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check data completeness</span>
         <span class="n">total_time_steps</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">time</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total time steps: </span><span class="si">{</span><span class="n">total_time_steps</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total time steps: </span><span class="si">{</span><span class="n">total_time_steps</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check variables</span>
         <span class="n">variables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">data_vars</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variables: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Variables: </span><span class="si">{</span><span class="n">variables</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Check data integrity (basic checks)</span>
         <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
             <span class="n">data_min</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
             <span class="n">data_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: min=</span><span class="si">{</span><span class="n">data_min</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, max=</span><span class="si">{</span><span class="n">data_max</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: min=</span><span class="si">{</span><span class="n">data_min</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, max=</span><span class="si">{</span><span class="n">data_max</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Archive validation completed successfully!&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Archive validation completed successfully!"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">True</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Archive validation failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Archive validation failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span>
 
 <span class="c1"># After parallel processing</span>
-<span class="k">if</span> <span class="n">validate_final_archive</span><span class="p">(</span><span class="s2">&quot;large_archive.zarr&quot;</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Parallel processing completed successfully!&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">validate_final_archive</span><span class="p">(</span><span class="s2">"large_archive.zarr"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Parallel processing completed successfully!"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Parallel processing completed with issues!&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Parallel processing completed with issues!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -858,9 +858,9 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
             <span class="n">lon</span><span class="o">=</span><span class="mi">100</span>      <span class="c1"># Consider spatial access patterns</span>
         <span class="p">),</span>
         <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:2&quot;</span><span class="p">,</span>  <span class="c1"># Balance between speed and compression</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"blosc:zstd:2"</span><span class="p">,</span>  <span class="c1"># Balance between speed and compression</span>
             <span class="n">clevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-            <span class="n">shuffle</span><span class="o">=</span><span class="s2">&quot;shuffle&quot;</span>
+            <span class="n">shuffle</span><span class="o">=</span><span class="s2">"shuffle"</span>
         <span class="p">),</span>
         <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span>
             <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -890,9 +890,9 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
             <span class="n">lon</span><span class="o">=</span><span class="mi">200</span>      <span class="c1"># Larger spatial chunks</span>
         <span class="p">),</span>
         <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span>
-            <span class="n">method</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">,</span>  <span class="c1"># Higher compression for network transfer</span>
+            <span class="n">method</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">,</span>  <span class="c1"># Higher compression for network transfer</span>
             <span class="n">clevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-            <span class="n">shuffle</span><span class="o">=</span><span class="s2">&quot;shuffle&quot;</span>
+            <span class="n">shuffle</span><span class="o">=</span><span class="s2">"shuffle"</span>
         <span class="p">),</span>
         <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span>
             <span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -921,22 +921,22 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <span class="c1"># Enable debug logging</span>
 <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
     <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span>
-    <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">&quot;</span>
+    <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> - </span><span class="si">%(name)s</span><span class="s2"> - </span><span class="si">%(levelname)s</span><span class="s2"> - </span><span class="si">%(message)s</span><span class="s2">"</span>
 <span class="p">)</span>
 
 <span class="c1"># Create converter with detailed logging</span>
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span>
     <span class="n">config</span><span class="o">=</span><span class="n">ZarrConverterConfig</span><span class="p">(</span>
         <span class="n">chunking</span><span class="o">=</span><span class="n">ChunkingConfig</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">lon</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span>
-        <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">),</span>
+        <span class="n">compression</span><span class="o">=</span><span class="n">CompressionConfig</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"blosc:zstd:3"</span><span class="p">),</span>
         <span class="n">packing</span><span class="o">=</span><span class="n">PackingConfig</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bits</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
         <span class="n">retries_on_missing</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-        <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">&quot;all&quot;</span>
+        <span class="n">missing_check_vars</span><span class="o">=</span><span class="s2">"all"</span>
     <span class="p">)</span>
 <span class="p">)</span>
 
 <span class="c1"># Write region with verbose logging</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data.nc&quot;</span><span class="p">,</span> <span class="s2">&quot;archive.zarr&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data.nc"</span><span class="p">,</span> <span class="s2">"archive.zarr"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This will provide detailed information about:

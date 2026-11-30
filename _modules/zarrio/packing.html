@@ -509,9 +509,9 @@
                 <article class="bd-article">
                   
   <h1>Source code for zarrio.packing</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Data packing functionality for zarrio.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">List</span>
@@ -532,29 +532,29 @@
 <div class="viewcode-block" id="Packer">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.packing.Packer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Packer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handles data packing using fixed-scale offset encoding.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Handles data packing using fixed-scale offset encoding."""</span>
     
 <div class="viewcode-block" id="Packer.__init__">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.packing.Packer.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">16</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the Packer.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
 <span class="sd">            nbits: Number of bits for packing (8, 16, 32)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">nbits</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;nbits must be one of 8, 16, or 32&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nbits must be one of 8, 16, or 32"</span><span class="p">)</span>
         
         <span class="bp">self</span><span class="o">.</span><span class="n">nbits</span> <span class="o">=</span> <span class="n">nbits</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dtype_map</span> <span class="o">=</span> <span class="p">{</span><span class="mi">8</span><span class="p">:</span> <span class="s2">&quot;int8&quot;</span><span class="p">,</span> <span class="mi">16</span><span class="p">:</span> <span class="s2">&quot;int16&quot;</span><span class="p">,</span> <span class="mi">32</span><span class="p">:</span> <span class="s2">&quot;int32&quot;</span><span class="p">}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">float_dtype</span> <span class="o">=</span> <span class="s2">&quot;float32&quot;</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dtype_map</span> <span class="o">=</span> <span class="p">{</span><span class="mi">8</span><span class="p">:</span> <span class="s2">"int8"</span><span class="p">,</span> <span class="mi">16</span><span class="p">:</span> <span class="s2">"int16"</span><span class="p">,</span> <span class="mi">32</span><span class="p">:</span> <span class="s2">"int32"</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">float_dtype</span> <span class="o">=</span> <span class="s2">"float32"</span></div>
 
     
 <div class="viewcode-block" id="Packer.compute_scale_and_offset">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.packing.Packer.compute_scale_and_offset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_scale_and_offset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vmin</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute scale and offset for fixed-scale offset encoding.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -563,7 +563,7 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple of (scale_factor, offset)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">vmax</span> <span class="o">==</span> <span class="n">vmin</span><span class="p">:</span>
             <span class="n">scale_factor</span> <span class="o">=</span> <span class="mf">1.0</span>
         <span class="k">else</span><span class="p">:</span>
@@ -581,9 +581,9 @@
         <span class="n">manual_ranges</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">auto_buffer_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
         <span class="n">check_range_exceeded</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="n">range_exceeded_action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;warn&quot;</span>
+        <span class="n">range_exceeded_action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"warn"</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Setup encoding for dataset variables with enhanced packing options.</span>
 <span class="sd">        </span>
 <span class="sd">        Priority order for determining min/max values:</span>
@@ -595,16 +595,16 @@
 <span class="sd">            ds: Dataset to setup encoding for</span>
 <span class="sd">            variables: List of variables to pack (None for all numeric variables)</span>
 <span class="sd">            manual_ranges: Dictionary specifying manual min/max values </span>
-<span class="sd">                          e.g., {&quot;temperature&quot;: {&quot;min&quot;: 0, &quot;max&quot;: 100}}</span>
+<span class="sd">                          e.g., {"temperature": {"min": 0, "max": 100}}</span>
 <span class="sd">            auto_buffer_factor: Buffer factor for automatically calculated ranges</span>
 <span class="sd">            check_range_exceeded: Whether to check if data exceeds specified ranges</span>
-<span class="sd">            range_exceeded_action: Action when data exceeds range (&quot;warn&quot;, &quot;error&quot;, &quot;ignore&quot;)</span>
+<span class="sd">            range_exceeded_action: Action when data exceeds range ("warn", "error", "ignore")</span>
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Dictionary of encoding specifications</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">ZARR_AVAILABLE</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;zarr not available, packing disabled&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"zarr not available, packing disabled"</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">{}</span>
         
         <span class="n">encoding</span> <span class="o">=</span> <span class="p">{}</span>
@@ -638,14 +638,14 @@
                     <span class="p">)</span>
                     
                     <span class="n">encoding</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-                        <span class="s2">&quot;filters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">filt</span><span class="p">],</span>
-                        <span class="s2">&quot;_FillValue&quot;</span><span class="p">:</span> <span class="n">vmax</span><span class="p">,</span>
-                        <span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">float_dtype</span>
+                        <span class="s2">"filters"</span><span class="p">:</span> <span class="p">[</span><span class="n">filt</span><span class="p">],</span>
+                        <span class="s2">"_FillValue"</span><span class="p">:</span> <span class="n">vmax</span><span class="p">,</span>
+                        <span class="s2">"dtype"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">float_dtype</span>
                     <span class="p">}</span>
                     
-                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Setup packing for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> with scale=</span><span class="si">{</span><span class="n">scale_factor</span><span class="si">}</span><span class="s2">, offset=</span><span class="si">{</span><span class="n">offset</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Setup packing for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> with scale=</span><span class="si">{</span><span class="n">scale_factor</span><span class="si">}</span><span class="s2">, offset=</span><span class="si">{</span><span class="n">offset</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not determine valid range for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">, skipping packing&quot;</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not determine valid range for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">, skipping packing"</span><span class="p">)</span>
         
         <span class="k">return</span> <span class="n">encoding</span></div>
 
@@ -657,7 +657,7 @@
         <span class="n">manual_ranges</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span> 
         <span class="n">auto_buffer_factor</span><span class="p">:</span> <span class="nb">float</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Determine min/max values for a variable based on priority order.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -668,26 +668,26 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple of (vmin, vmax) or (None, None) if unable to determine</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># 1. Check for manual ranges</span>
         <span class="k">if</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">manual_ranges</span><span class="p">:</span>
-            <span class="n">manual_min</span> <span class="o">=</span> <span class="n">manual_ranges</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;min&quot;</span><span class="p">)</span>
-            <span class="n">manual_max</span> <span class="o">=</span> <span class="n">manual_ranges</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max&quot;</span><span class="p">)</span>
+            <span class="n">manual_min</span> <span class="o">=</span> <span class="n">manual_ranges</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"min"</span><span class="p">)</span>
+            <span class="n">manual_max</span> <span class="o">=</span> <span class="n">manual_ranges</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"max"</span><span class="p">)</span>
             
             <span class="k">if</span> <span class="n">manual_min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">manual_max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="c1"># Warn if manual ranges override existing attributes</span>
-                <span class="n">attr_min</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valid_min&quot;</span><span class="p">)</span>
-                <span class="n">attr_max</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valid_max&quot;</span><span class="p">)</span>
+                <span class="n">attr_min</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valid_min"</span><span class="p">)</span>
+                <span class="n">attr_max</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valid_max"</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">attr_min</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">attr_max</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Using manually specified range [</span><span class="si">{</span><span class="n">manual_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">manual_max</span><span class="si">}</span><span class="s2">] for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;instead of attributes [</span><span class="si">{</span><span class="n">attr_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">attr_max</span><span class="si">}</span><span class="s2">]&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Using manually specified range [</span><span class="si">{</span><span class="n">manual_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">manual_max</span><span class="si">}</span><span class="s2">] for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> "</span>
+                        <span class="sa">f</span><span class="s2">"instead of attributes [</span><span class="si">{</span><span class="n">attr_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">attr_max</span><span class="si">}</span><span class="s2">]"</span>
                     <span class="p">)</span>
                 <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">manual_min</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">manual_max</span><span class="p">)</span>
         
         <span class="c1"># 2. Check for variable attributes</span>
-        <span class="n">vmin</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valid_min&quot;</span><span class="p">)</span>
-        <span class="n">vmax</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valid_max&quot;</span><span class="p">)</span>
+        <span class="n">vmin</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valid_min"</span><span class="p">)</span>
+        <span class="n">vmax</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valid_max"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">vmin</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vmax</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Add small buffer to vmax to avoid masking valid data</span>
             <span class="n">vmax</span> <span class="o">=</span> <span class="n">vmax</span> <span class="o">+</span> <span class="p">(</span><span class="n">vmax</span> <span class="o">-</span> <span class="n">vmin</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.001</span>
@@ -695,9 +695,9 @@
         
         <span class="c1"># 3. Automatically calculate from data with warning</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> missing valid_min/valid_max attributes. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Automatically calculating range from data. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Note: These values may be inaccurate for archives written a region at a time.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> missing valid_min/valid_max attributes. "</span>
+            <span class="sa">f</span><span class="s2">"Automatically calculating range from data. "</span>
+            <span class="sa">f</span><span class="s2">"Note: These values may be inaccurate for archives written a region at a time."</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_range_from_data</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">auto_buffer_factor</span><span class="p">)</span>
     
@@ -707,7 +707,7 @@
         <span class="n">var</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> 
         <span class="n">buffer_factor</span><span class="p">:</span> <span class="nb">float</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Calculate min/max values from data with buffer.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -717,7 +717,7 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Tuple of (vmin, vmax)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Compute min and max values</span>
         <span class="n">vmin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
         <span class="n">vmax</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
@@ -738,7 +738,7 @@
                 <span class="n">vmin</span> <span class="o">-=</span> <span class="n">buffer</span>
                 <span class="n">vmax</span> <span class="o">+=</span> <span class="n">buffer</span>
         
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculated range for </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">] with buffer factor </span><span class="si">{</span><span class="n">buffer_factor</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Calculated range for </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">] with buffer factor </span><span class="si">{</span><span class="n">buffer_factor</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span>
     
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_range_exceeded</span><span class="p">(</span>
@@ -749,7 +749,7 @@
         <span class="n">vmax</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> 
         <span class="n">action</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Check if data exceeds specified range and take appropriate action.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -757,9 +757,9 @@
 <span class="sd">            var: Variable name</span>
 <span class="sd">            vmin: Specified minimum value</span>
 <span class="sd">            vmax: Specified maximum value</span>
-<span class="sd">            action: Action to take (&quot;warn&quot;, &quot;error&quot;, &quot;ignore&quot;)</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;ignore&quot;</span><span class="p">:</span>
+<span class="sd">            action: Action to take ("warn", "error", "ignore")</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"ignore"</span><span class="p">:</span>
             <span class="k">return</span>
             
         <span class="c1"># Compute actual min/max from data</span>
@@ -769,13 +769,13 @@
         <span class="c1"># Check if data exceeds range</span>
         <span class="k">if</span> <span class="n">data_min</span> <span class="o">&lt;</span> <span class="n">vmin</span> <span class="ow">or</span> <span class="n">data_max</span> <span class="o">&gt;</span> <span class="n">vmax</span><span class="p">:</span>
             <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Data for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> exceeds specified range [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">]. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Actual range is [</span><span class="si">{</span><span class="n">data_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">data_max</span><span class="si">}</span><span class="s2">].&quot;</span>
+                <span class="sa">f</span><span class="s2">"Data for variable </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> exceeds specified range [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">]. "</span>
+                <span class="sa">f</span><span class="s2">"Actual range is [</span><span class="si">{</span><span class="n">data_min</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">data_max</span><span class="si">}</span><span class="s2">]."</span>
             <span class="p">)</span>
             
-            <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;warn&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"warn"</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;error&quot;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
     
 <div class="viewcode-block" id="Packer.add_valid_range_attributes">
@@ -786,7 +786,7 @@
         <span class="n">buffer_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span>
         <span class="n">variables</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Add valid_min and valid_max attributes to variables based on their data range.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -796,7 +796,7 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            Dataset with added attributes</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
         
         <span class="c1"># Determine which variables to process</span>
@@ -828,10 +828,10 @@
                         <span class="n">vmax</span> <span class="o">+=</span> <span class="n">buffer</span>
                 
                 <span class="c1"># Add attributes</span>
-                <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;valid_min&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vmin</span>
-                <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;valid_max&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vmax</span>
+                <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"valid_min"</span><span class="p">]</span> <span class="o">=</span> <span class="n">vmin</span>
+                <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"valid_max"</span><span class="p">]</span> <span class="o">=</span> <span class="n">vmax</span>
                 
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Added valid range for </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Added valid range for </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">: [</span><span class="si">{</span><span class="n">vmin</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">vmax</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
         
         <span class="k">return</span> <span class="n">ds</span></div>
 </div>

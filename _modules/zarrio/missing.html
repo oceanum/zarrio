@@ -509,9 +509,9 @@
                 <article class="bd-article">
                   
   <h1>Source code for zarrio.missing</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Missing data detection and retry logic for zarrio.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Callable</span>
@@ -524,24 +524,24 @@
 <div class="viewcode-block" id="MissingDataHandler">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.missing.MissingDataHandler">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MissingDataHandler</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handles missing data detection and retry logic.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Handles missing data detection and retry logic."""</span>
     
 <div class="viewcode-block" id="MissingDataHandler.__init__">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.missing.MissingDataHandler.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span><span class="p">,</span>
+        <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
         <span class="n">retries_on_missing</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;time&quot;</span>
+        <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the MissingDataHandler.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
-<span class="sd">            missing_check_vars: Variables to check for missing values (&quot;all&quot;, None, or list)</span>
+<span class="sd">            missing_check_vars: Variables to check for missing values ("all", None, or list)</span>
 <span class="sd">            retries_on_missing: Number of retries if missing values are encountered</span>
 <span class="sd">            time_dim: Name of the time dimension</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">missing_check_vars</span> <span class="o">=</span> <span class="n">missing_check_vars</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">retries_on_missing</span> <span class="o">=</span> <span class="n">retries_on_missing</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">time_dim</span> <span class="o">=</span> <span class="n">time_dim</span>
@@ -556,7 +556,7 @@
         <span class="n">input_dataset</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
         <span class="n">region</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">slice</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Check data just written for missing values.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -566,9 +566,9 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            True if missing data is detected, False otherwise</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">missing_check_vars</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No vars specified for checking for missing values&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No vars specified for checking for missing values"</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span>
         
         <span class="k">try</span><span class="p">:</span>
@@ -576,12 +576,12 @@
             <span class="k">with</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_zarr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">zarr_path</span><span class="p">),</span> <span class="n">consolidated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">store_dset</span><span class="p">:</span>
                 <span class="c1"># Determine variables to check</span>
                 <span class="n">missing_check_vars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">missing_check_vars</span>
-                <span class="k">if</span> <span class="n">missing_check_vars</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">missing_check_vars</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
                     <span class="n">missing_check_vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">store_dset</span><span class="o">.</span><span class="n">data_vars</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
                 <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">missing_check_vars</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                        <span class="s2">&quot;`missing_check_vars` must be one of &#39;all&#39;, None or a list of data&quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot; vars to check for missing values, got </span><span class="si">{</span><span class="n">missing_check_vars</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="s2">"`missing_check_vars` must be one of 'all', None or a list of data"</span>
+                        <span class="sa">f</span><span class="s2">" vars to check for missing values, got </span><span class="si">{</span><span class="n">missing_check_vars</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="kc">False</span>
                 
@@ -603,15 +603,15 @@
                 <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">dsmiss_out</span><span class="o">.</span><span class="n">data_vars</span><span class="p">:</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">dsmiss_out</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">==</span> <span class="n">dsmiss_in</span><span class="p">[</span><span class="n">var</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
                         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;Variable &#39;</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">&#39; has missing values in store </span><span class="si">{</span><span class="n">zarr_path</span><span class="si">}</span><span class="s2"> &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;that are not present in input dataset </span><span class="si">{</span><span class="n">input_dataset</span><span class="o">.</span><span class="n">encoding</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;source&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;unknown&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="sa">f</span><span class="s2">"Variable '</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">' has missing values in store </span><span class="si">{</span><span class="n">zarr_path</span><span class="si">}</span><span class="s2"> "</span>
+                            <span class="sa">f</span><span class="s2">"that are not present in input dataset </span><span class="si">{</span><span class="n">input_dataset</span><span class="o">.</span><span class="n">encoding</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'source'</span><span class="p">,</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
                         <span class="p">)</span>
                         <span class="n">_has_missing</span> <span class="o">=</span> <span class="kc">True</span>
                 
                 <span class="k">return</span> <span class="n">_has_missing</span>
                 
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not check for missing data: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not check for missing data: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">False</span></div>
 
     
@@ -625,7 +625,7 @@
         <span class="n">write_func</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Handle missing data with retry logic.</span>
 <span class="sd">        </span>
 <span class="sd">        Args:</span>
@@ -637,12 +637,12 @@
 <span class="sd">            </span>
 <span class="sd">        Returns:</span>
 <span class="sd">            True if successful, False if retry limit exceeded</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_missing</span><span class="p">(</span><span class="n">zarr_path</span><span class="p">,</span> <span class="n">input_dataset</span><span class="p">,</span> <span class="n">region</span><span class="p">):</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Missing data detected - rewriting region&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Missing data detected - rewriting region"</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">retries_on_missing</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span> <span class="o">+=</span> <span class="mi">1</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Retry </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retries_on_missing</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Retry </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retries_on_missing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 
                 <span class="c1"># Wait a bit before retry to allow system to stabilize</span>
                 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -657,14 +657,14 @@
                             <span class="n">zarr_path</span><span class="p">,</span> <span class="n">input_dataset</span><span class="p">,</span> <span class="n">region</span><span class="p">,</span> <span class="n">write_func</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
                         <span class="p">)</span>
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Retry failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Retry failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                         <span class="k">return</span> <span class="kc">False</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="k">return</span> <span class="kc">False</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Missing data present, retry limit exceeded after &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span><span class="si">}</span><span class="s2"> retries&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Missing data present, retry limit exceeded after "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span><span class="si">}</span><span class="s2"> retries"</span>
                 <span class="p">)</span>
                 <span class="k">return</span> <span class="kc">False</span>
         <span class="k">else</span><span class="p">:</span>
@@ -676,7 +676,7 @@
 <div class="viewcode-block" id="MissingDataHandler.reset_retry_count">
 <a class="viewcode-back" href="../../zarrify.html#zarrio.missing.MissingDataHandler.reset_retry_count">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset_retry_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset the retry counter.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Reset the retry counter."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">retried_on_missing</span> <span class="o">=</span> <span class="mi">0</span></div>
 </div>
 
@@ -688,11 +688,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">check_missing_data</span><span class="p">(</span>
     <span class="n">zarr_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="n">input_dataset</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
-    <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span><span class="p">,</span>
+    <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
     <span class="n">region</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">slice</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;time&quot;</span>
+    <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check for missing data in a Zarr store.</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -704,7 +704,7 @@
 <span class="sd">        </span>
 <span class="sd">    Returns:</span>
 <span class="sd">        True if missing data is detected, False otherwise</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">handler</span> <span class="o">=</span> <span class="n">MissingDataHandler</span><span class="p">(</span>
         <span class="n">missing_check_vars</span><span class="o">=</span><span class="n">missing_check_vars</span><span class="p">,</span>
         <span class="n">time_dim</span><span class="o">=</span><span class="n">time_dim</span>
@@ -719,13 +719,13 @@
     <span class="n">zarr_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="n">input_dataset</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span>
     <span class="n">write_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span>
-    <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">&quot;all&quot;</span><span class="p">,</span>
+    <span class="n">missing_check_vars</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
     <span class="n">retries_on_missing</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">region</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">slice</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;time&quot;</span><span class="p">,</span>
+    <span class="n">time_dim</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"time"</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Handle missing data with retry logic.</span>
 <span class="sd">    </span>
 <span class="sd">    Args:</span>
@@ -740,7 +740,7 @@
 <span class="sd">        </span>
 <span class="sd">    Returns:</span>
 <span class="sd">        True if successful, False if retry limit exceeded</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">handler</span> <span class="o">=</span> <span class="n">MissingDataHandler</span><span class="p">(</span>
         <span class="n">missing_check_vars</span><span class="o">=</span><span class="n">missing_check_vars</span><span class="p">,</span>
         <span class="n">retries_on_missing</span><span class="o">=</span><span class="n">retries_on_missing</span><span class="p">,</span>

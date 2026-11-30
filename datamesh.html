@@ -536,17 +536,17 @@
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">ZarrConverterConfig</span><span class="p">(</span>
     <span class="n">datamesh</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;datasource&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;my_datasource&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;My Data&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;My dataset&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="s2">&quot;longitude&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;t&quot;</span><span class="p">:</span> <span class="s2">&quot;time&quot;</span><span class="p">},</span>
-            <span class="s2">&quot;driver&quot;</span><span class="p">:</span> <span class="s2">&quot;vzarr&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;details&quot;</span><span class="p">:</span> <span class="s2">&quot;https://example.com&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;zarrio&quot;</span><span class="p">,</span> <span class="s2">&quot;datamesh&quot;</span><span class="p">]</span>
+        <span class="s2">"datasource"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"my_datasource"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"My Data"</span><span class="p">,</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"My dataset"</span><span class="p">,</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">:</span> <span class="s2">"time"</span><span class="p">},</span>
+            <span class="s2">"driver"</span><span class="p">:</span> <span class="s2">"vzarr"</span><span class="p">,</span>
+            <span class="s2">"details"</span><span class="p">:</span> <span class="s2">"https://example.com"</span><span class="p">,</span>
+            <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"zarrio"</span><span class="p">,</span> <span class="s2">"datamesh"</span><span class="p">]</span>
         <span class="p">},</span>
-        <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;your_datamesh_token&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;https://datamesh-v1.oceanum.io&quot;</span>  <span class="c1"># Optional, defaults to this value</span>
+        <span class="s2">"token"</span><span class="p">:</span> <span class="s2">"your_datamesh_token"</span><span class="p">,</span>
+        <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"https://datamesh-v1.oceanum.io"</span>  <span class="c1"># Optional, defaults to this value</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -560,7 +560,7 @@
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 
 <span class="c1"># Convert data to datamesh (output_path is optional when using datamesh)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -569,19 +569,19 @@
 <p>You can also use the CLI with datamesh:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert to datamesh datasource</span>
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span><span class="se">\\</span>
-<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">&#39;{&quot;id&quot;:&quot;my_datasource&quot;,&quot;name&quot;:&quot;My Data&quot;,&quot;driver&quot;:&quot;vzarr&quot;,&quot;coordinates&quot;:{&quot;x&quot;:&quot;longitude&quot;,&quot;y&quot;:&quot;latitude&quot;,&quot;t&quot;:&quot;time&quot;}}&#39;</span><span class="w"> </span><span class="se">\\</span>
+<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">'{"id":"my_datasource","name":"My Data","driver":"vzarr","coordinates":{"x":"longitude","y":"latitude","t":"time"}}'</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--datamesh-token<span class="w"> </span><span class="nv">$DATAMESH_TOKEN</span>
 
 <span class="c1"># Create template for parallel writing</span>
 zarrio<span class="w"> </span>create-template<span class="w"> </span>template.nc<span class="w"> </span><span class="se">\\</span>
-<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">&#39;{&quot;id&quot;:&quot;my_datasource&quot;,&quot;name&quot;:&quot;My Data&quot;,&quot;driver&quot;:&quot;vzarr&quot;,&quot;coordinates&quot;:{&quot;x&quot;:&quot;longitude&quot;,&quot;y&quot;:&quot;latitude&quot;,&quot;t&quot;:&quot;time&quot;}}&#39;</span><span class="w"> </span><span class="se">\\</span>
+<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">'{"id":"my_datasource","name":"My Data","driver":"vzarr","coordinates":{"x":"longitude","y":"latitude","t":"time"}}'</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--datamesh-token<span class="w"> </span><span class="nv">$DATAMESH_TOKEN</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--global-start<span class="w"> </span><span class="m">2023</span>-01-01<span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--global-end<span class="w"> </span><span class="m">2023</span>-12-31
 
 <span class="c1"># Write region to datamesh datasource</span>
 zarrio<span class="w"> </span>write-region<span class="w"> </span>data.nc<span class="w"> </span><span class="se">\\</span>
-<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">&#39;{&quot;id&quot;:&quot;my_datasource&quot;,&quot;name&quot;:&quot;My Data&quot;,&quot;driver&quot;:&quot;vzarr&quot;,&quot;coordinates&quot;:{&quot;x&quot;:&quot;longitude&quot;,&quot;y&quot;:&quot;latitude&quot;,&quot;t&quot;:&quot;time&quot;}}&#39;</span><span class="w"> </span><span class="se">\\</span>
+<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">'{"id":"my_datasource","name":"My Data","driver":"vzarr","coordinates":{"x":"longitude","y":"latitude","t":"time"}}'</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--datamesh-token<span class="w"> </span><span class="nv">$DATAMESH_TOKEN</span>
 </pre></div>
 </div>
@@ -638,8 +638,8 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data.nc<span c
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load from YAML file</span>
-<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">&quot;config.yaml&quot;</span><span class="p">)</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">)</span>
+<span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="o">.</span><span class="n">from_config_file</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use with CLI</span>
@@ -658,15 +658,15 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <p>You can override any of these by explicitly setting them in your configuration:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="n">ZarrConverterConfig</span><span class="p">(</span>
     <span class="n">datamesh</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;datasource&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;my_datasource&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;My Data&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dataschema&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;custom&quot;</span><span class="p">:</span> <span class="s2">&quot;schema&quot;</span><span class="p">},</span>  <span class="c1"># Override auto-generated schema</span>
-            <span class="s2">&quot;geometry&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;Point&quot;</span><span class="p">,</span> <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># Override auto-generated geometry</span>
-            <span class="s2">&quot;tstart&quot;</span><span class="p">:</span> <span class="s2">&quot;2023-01-01T00:00:00&quot;</span><span class="p">,</span>  <span class="c1"># Override auto-detected start time</span>
-            <span class="s2">&quot;tend&quot;</span><span class="p">:</span> <span class="s2">&quot;2023-12-31T23:59:59&quot;</span>  <span class="c1"># Override auto-detected end time</span>
+        <span class="s2">"datasource"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"my_datasource"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"My Data"</span><span class="p">,</span>
+            <span class="s2">"dataschema"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"custom"</span><span class="p">:</span> <span class="s2">"schema"</span><span class="p">},</span>  <span class="c1"># Override auto-generated schema</span>
+            <span class="s2">"geometry"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]},</span>  <span class="c1"># Override auto-generated geometry</span>
+            <span class="s2">"tstart"</span><span class="p">:</span> <span class="s2">"2023-01-01T00:00:00"</span><span class="p">,</span>  <span class="c1"># Override auto-detected start time</span>
+            <span class="s2">"tend"</span><span class="p">:</span> <span class="s2">"2023-12-31T23:59:59"</span>  <span class="c1"># Override auto-detected end time</span>
         <span class="p">},</span>
-        <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;your_datamesh_token&quot;</span>
+        <span class="s2">"token"</span><span class="p">:</span> <span class="s2">"your_datamesh_token"</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -679,37 +679,37 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 
 <span class="c1"># Create converter with datamesh configuration</span>
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span>
-    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
-    <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">},</span>
+    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"blosc:zstd:3"</span><span class="p">},</span>
     <span class="n">datamesh</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;datasource&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;my_parallel_data&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Parallel Climate Data&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="s2">&quot;lon&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;lat&quot;</span><span class="p">,</span> <span class="s2">&quot;t&quot;</span><span class="p">:</span> <span class="s2">&quot;time&quot;</span><span class="p">}</span>
+        <span class="s2">"datasource"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"my_parallel_data"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Parallel Climate Data"</span><span class="p">,</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"lat"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">:</span> <span class="s2">"time"</span><span class="p">}</span>
         <span class="p">},</span>
-        <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;your_datamesh_token&quot;</span>
+        <span class="s2">"token"</span><span class="p">:</span> <span class="s2">"your_datamesh_token"</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="c1"># Create template covering full time range</span>
-<span class="n">template_ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s2">&quot;template.nc&quot;</span><span class="p">)</span>
+<span class="n">template_ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s2">"template.nc"</span><span class="p">)</span>
 <span class="n">converter</span><span class="o">.</span><span class="n">create_template</span><span class="p">(</span>
     <span class="n">template_dataset</span><span class="o">=</span><span class="n">template_ds</span><span class="p">,</span>
-    <span class="n">global_start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span>
-    <span class="n">global_end</span><span class="o">=</span><span class="s2">&quot;2023-12-31&quot;</span><span class="p">,</span>
+    <span class="n">global_start</span><span class="o">=</span><span class="s2">"2020-01-01"</span><span class="p">,</span>
+    <span class="n">global_end</span><span class="o">=</span><span class="s2">"2023-12-31"</span><span class="p">,</span>
     <span class="n">compute</span><span class="o">=</span><span class="kc">False</span>  <span class="c1"># Metadata only</span>
 <span class="p">)</span>
 
 <span class="c1"># Write regions in parallel processes</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2020.nc&quot;</span><span class="p">)</span>  <span class="c1"># Process 1</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2021.nc&quot;</span><span class="p">)</span>  <span class="c1"># Process 2</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2022.nc&quot;</span><span class="p">)</span>  <span class="c1"># Process 3</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">&quot;data_2023.nc&quot;</span><span class="p">)</span>  <span class="c1"># Process 4</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2020.nc"</span><span class="p">)</span>  <span class="c1"># Process 1</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2021.nc"</span><span class="p">)</span>  <span class="c1"># Process 2</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2022.nc"</span><span class="p">)</span>  <span class="c1"># Process 3</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">write_region</span><span class="p">(</span><span class="s2">"data_2023.nc"</span><span class="p">)</span>  <span class="c1"># Process 4</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CLI equivalent</span>
 zarrio<span class="w"> </span>create-template<span class="w"> </span>template.nc<span class="w"> </span><span class="se">\\</span>
-<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">&#39;{&quot;id&quot;:&quot;my_parallel_data&quot;,&quot;name&quot;:&quot;Parallel Climate Data&quot;,&quot;coordinates&quot;:{&quot;x&quot;:&quot;lon&quot;,&quot;y&quot;:&quot;lat&quot;,&quot;t&quot;:&quot;time&quot;}}&#39;</span><span class="w"> </span><span class="se">\\</span>
+<span class="w">  </span>--datamesh-datasource<span class="w"> </span><span class="s1">'{"id":"my_parallel_data","name":"Parallel Climate Data","coordinates":{"x":"lon","y":"lat","t":"time"}}'</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--datamesh-token<span class="w"> </span><span class="nv">$DATAMESH_TOKEN</span><span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--global-start<span class="w"> </span><span class="m">2020</span>-01-01<span class="w"> </span><span class="se">\\</span>
 <span class="w">  </span>--global-end<span class="w"> </span><span class="m">2023</span>-12-31
@@ -728,11 +728,11 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data_2023.nc<s
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">zarrio.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConversionError</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;input.nc&quot;</span><span class="p">)</span>
+    <span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">ConversionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Conversion failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Conversion failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unexpected error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unexpected error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -741,7 +741,7 @@ zarrio<span class="w"> </span>write-region<span class="w"> </span>data_2023.nc<s
 <h2>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p><strong>Token Management</strong>: Store your datamesh token securely, preferably as an environment variable:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DATAMESH_TOKEN</span><span class="o">=</span><span class="s2">&quot;your_actual_token_here&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">DATAMESH_TOKEN</span><span class="o">=</span><span class="s2">"your_actual_token_here"</span>
 zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class="w"> </span>--datamesh-token<span class="w"> </span><span class="nv">$DATAMESH_TOKEN</span><span class="w"> </span>...
 </pre></div>
 </div>
@@ -760,20 +760,20 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 
 <span class="c1"># 1. Configure for datamesh</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">ZarrConverterConfig</span><span class="p">(</span>
-    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;lon&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
-    <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;method&quot;</span><span class="p">:</span> <span class="s2">&quot;blosc:zstd:3&quot;</span><span class="p">},</span>
-    <span class="n">packing</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;enabled&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;bits&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">},</span>
+    <span class="n">chunking</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"lat"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"lon"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+    <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"blosc:zstd:3"</span><span class="p">},</span>
+    <span class="n">packing</span><span class="o">=</span><span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"bits"</span><span class="p">:</span> <span class="mi">16</span><span class="p">},</span>
     <span class="n">datamesh</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;datasource&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;climate_data_2023&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Climate Data 2023&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Global climate data for 2023&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;coordinates&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="s2">&quot;longitude&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;latitude&quot;</span><span class="p">,</span> <span class="s2">&quot;t&quot;</span><span class="p">:</span> <span class="s2">&quot;time&quot;</span><span class="p">},</span>
-            <span class="s2">&quot;details&quot;</span><span class="p">:</span> <span class="s2">&quot;https://example.com/climate-data-2023&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;tags&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;climate&quot;</span><span class="p">,</span> <span class="s2">&quot;2023&quot;</span><span class="p">,</span> <span class="s2">&quot;global&quot;</span><span class="p">,</span> <span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">]</span>
+        <span class="s2">"datasource"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"climate_data_2023"</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Climate Data 2023"</span><span class="p">,</span>
+            <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Global climate data for 2023"</span><span class="p">,</span>
+            <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"latitude"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">:</span> <span class="s2">"time"</span><span class="p">},</span>
+            <span class="s2">"details"</span><span class="p">:</span> <span class="s2">"https://example.com/climate-data-2023"</span><span class="p">,</span>
+            <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"climate"</span><span class="p">,</span> <span class="s2">"2023"</span><span class="p">,</span> <span class="s2">"global"</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">,</span> <span class="s2">"pressure"</span><span class="p">]</span>
         <span class="p">},</span>
-        <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;DATAMESH_TOKEN&quot;</span><span class="p">),</span>  <span class="c1"># Use environment variable</span>
-        <span class="s2">&quot;service&quot;</span><span class="p">:</span> <span class="s2">&quot;https://datamesh-v1.oceanum.io&quot;</span>
+        <span class="s2">"token"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"DATAMESH_TOKEN"</span><span class="p">),</span>  <span class="c1"># Use environment variable</span>
+        <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"https://datamesh-v1.oceanum.io"</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
@@ -781,9 +781,9 @@ zarrio<span class="w"> </span>convert<span class="w"> </span>input.nc<span class
 <span class="n">converter</span> <span class="o">=</span> <span class="n">ZarrConverter</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 
 <span class="c1"># 3. Convert data</span>
-<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;climate_data_2023.nc&quot;</span><span class="p">)</span>
+<span class="n">converter</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"climate_data_2023.nc"</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data successfully written to datamesh!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Data successfully written to datamesh!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

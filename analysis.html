@@ -711,9 +711,9 @@ Dataset loaded successfully!
 
 Dataset Information:
 --------------------
-Dimensions: {&#39;time&#39;: 100, &#39;lat&#39;: 180, &#39;lon&#39;: 360}
-Variables: [&#39;temperature&#39;, &#39;pressure&#39;]
-Coordinates: [&#39;time&#39;, &#39;lat&#39;, &#39;lon&#39;]
+Dimensions: {'time': 100, 'lat': 180, 'lon': 360}
+Variables: ['temperature', 'pressure']
+Coordinates: ['time', 'lat', 'lon']
 
 Data Type Information:
 --------------------
@@ -728,24 +728,24 @@ Total dataset size estimate: 98.88 MB
 Chunking Analysis:
 ----------------
 Temporal Access Pattern:
-  Recommended chunks: {&#39;time&#39;: 10, &#39;lat&#39;: 180, &#39;lon&#39;: 360}
+  Recommended chunks: {'time': 10, 'lat': 180, 'lon': 360}
   Estimated chunk size: 2.47 MB
   Notes: Optimized for time series analysis
 
 Spatial Access Pattern:
-  Recommended chunks: {&#39;time&#39;: 5, &#39;lat&#39;: 180, &#39;lon&#39;: 360}
+  Recommended chunks: {'time': 5, 'lat': 180, 'lon': 360}
   Estimated chunk size: 1.24 MB
   Notes: Optimized for spatial analysis
 
 Balanced Access Pattern:
-  Recommended chunks: {&#39;time&#39;: 10, &#39;lat&#39;: 180, &#39;lon&#39;: 360}
+  Recommended chunks: {'time': 10, 'lat': 180, 'lon': 360}
   Estimated chunk size: 2.47 MB
   Notes: Balanced for mixed access patterns
 
 Packing Analysis:
 ----------------
-Variables with valid range attributes: [&#39;temperature&#39;]
-Variables without valid range attributes: [&#39;pressure&#39;]
+Variables with valid range attributes: ['temperature']
+Variables without valid range attributes: ['pressure']
 
 Recommendation: Consider adding valid_min/valid_max attributes to variables
 for optimal packing.
