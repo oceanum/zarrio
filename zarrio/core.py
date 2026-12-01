@@ -14,6 +14,7 @@ import numpy as np
 import dask.array as da
 import zarr
 
+from .guarded_regions import GuardedRegionReceipt
 from .packing import Packer
 from .time import TimeManager
 from .exceptions import ConversionError, RetryLimitExceededError
@@ -119,6 +120,7 @@ class ZarrConverter:
         self._session = None
         self._store = None
         self._cycle = None
+        self._guarded_failed = False
 
     @classmethod
     def from_config_file(cls, config_path: Union[str, Path]) -> "ZarrConverter":
@@ -155,10 +157,16 @@ class ZarrConverter:
             and self.config.datamesh.use_zarr_client
         )
 
+    @property
+    def guarded_region_writes(self) -> bool:
+        return bool(self.config.datamesh and self.config.datamesh.guarded_region_writes)
+
     def _get_store(
         self, cycle: Optional[Any] = None, group: Optional[str] = None
     ) -> Union[str, Path, Any]:
         """Get the store path or datamesh zarr client."""
+        if self.guarded_region_writes:
+            raise ConversionError("Guarded mode only supports template and region writes")
         if self.use_datamesh_zarr_client and self.config.datamesh:
             logger.info(
                 f"Writing to the {self.config.datamesh.datasource.id} datamesh store"
@@ -307,6 +315,8 @@ class ZarrConverter:
         Returns:
             Dict with 'deleted', 'kept', 'skipped', 'failed' lists
         """
+        if self.guarded_region_writes:
+            raise ConversionError("Cleanup is not supported in guarded mode")
         backend = self._get_rolling_archive_backend(output_path)
         if not backend:
             logger.debug("Rolling archive not enabled")
@@ -427,7 +437,7 @@ class ZarrConverter:
     def create_template(
         self,
         template_dataset: xr.Dataset,
-        output_path: Union[str, Path],
+        output_path: Optional[Union[str, Path]],
         global_start: Optional[Any] = None,
         global_end: Optional[Any] = None,
         freq: Optional[str] = None,
@@ -436,7 +446,7 @@ class ZarrConverter:
         group: Optional[str] = None,
         intelligent_chunking: bool = False,
         access_pattern: str = "balanced",
-    ) -> None:
+    ) -> Optional[GuardedRegionReceipt]:
         """
         Create a template Zarr archive for parallel writing.
 
@@ -450,7 +460,24 @@ class ZarrConverter:
             cycle: Cycle information for datamesh
             intelligent_chunking: Whether to perform intelligent chunking based on full archive dimensions
             access_pattern: Access pattern for chunking optimization ("temporal", "spatial", "balanced")
+
+        Returns:
+            GuardedRegionReceipt in guarded Datamesh mode, otherwise None.
         """
+        if self.guarded_region_writes:
+            from .guarded_regions import create_guarded_template
+
+            return create_guarded_template(
+                self,
+                template_dataset,
+                global_start,
+                global_end,
+                freq,
+                compute,
+                cycle,
+                group,
+                intelligent_chunking,
+            )
         try:
             # Use config values if not provided
             if global_start is None:
@@ -466,7 +493,7 @@ class ZarrConverter:
             )
 
             # Setup encoding
-            encoding = self._setup_encoding(archive_ds)
+            encoding = self._setup_template_encoding(archive_ds)
 
             # Apply chunking
             chunking_dict = self._chunking_config_to_dict()
@@ -639,8 +666,9 @@ class ZarrConverter:
                     shape.append(len(full_time))
                 else:
                     # Use original coordinate
-                    coords[dim] = var.coords[dim]
-                    shape.append(len(var.coords[dim]))
+                    if dim in var.coords:
+                        coords[dim] = var.coords[dim]
+                    shape.append(var.sizes[dim])
 
                 # Determine chunking
                 chunking_dict = self._chunking_config_to_dict()
@@ -664,6 +692,11 @@ class ZarrConverter:
             template_archive[var_name] = xr.DataArray(
                 data=data, coords=coords, dims=dims, attrs=var.attrs
             )
+            if not self.config.packing.enabled:
+                # Retain the source CF packing contract, not NetCDF backend options.
+                for key in ("dtype", "_FillValue", "scale_factor", "add_offset"):
+                    if key in var.encoding:
+                        template_archive[var_name].encoding[key] = var.encoding[key]
 
         if (
             self.config.time.dim in template_archive.coords
@@ -679,14 +712,14 @@ class ZarrConverter:
     def write_region(
         self,
         input_path: Union[str, Path],
-        zarr_path: Union[str, Path],
+        zarr_path: Optional[Union[str, Path]],
         region: Optional[Dict[str, slice]] = None,
         variables: Optional[list] = None,
         drop_variables: Optional[list] = None,
         cycle: Optional[Any] = None,
         group: Optional[str] = None,
         skip_cleanup: bool = False,
-    ) -> None:
+    ) -> Optional[GuardedRegionReceipt]:
         """
         Write data to a specific region of an existing Zarr store with retry logic.
 
@@ -699,7 +732,16 @@ class ZarrConverter:
             cycle: Cycle information for datamesh
             group: Optional datamesh group to write into
             skip_cleanup: Skip rolling archive cleanup even if enabled
+
+        Returns:
+            GuardedRegionReceipt in guarded Datamesh mode, otherwise None.
         """
+        if self.guarded_region_writes:
+            from .guarded_regions import write_guarded_region
+
+            return write_guarded_region(
+                self, input_path, region, variables, drop_variables, cycle, group
+            )
         try:
             # Reset retry counter for new operation
             self.retried_on_missing = 0
@@ -955,6 +997,8 @@ class ZarrConverter:
             access_pattern: Access pattern for intelligent chunking ("temporal", "spatial", "balanced")
             skip_cleanup: Skip rolling archive cleanup even if enabled
         """
+        if self.guarded_region_writes:
+            raise ConversionError("Convert is not supported in guarded mode")
         try:
             # Reset retry counter for new operation
             self.retried_on_missing = 0
@@ -1157,6 +1201,8 @@ class ZarrConverter:
             group: Optional datamesh group to write into
             skip_cleanup: Skip rolling archive cleanup even if enabled
         """
+        if self.guarded_region_writes:
+            raise ConversionError("Append is not supported in guarded mode")
         try:
             # Reset retry counter for new operation
             self.retried_on_missing = 0
@@ -1355,6 +1401,18 @@ class ZarrConverter:
 
         return ds
 
+    def _setup_template_encoding(self, ds: xr.Dataset) -> Dict[str, Any]:
+        """Preserve CF encodings when explicit template storage options are set."""
+        encoding = self._setup_encoding(ds)
+        if not self.config.packing.enabled:
+            for name, options in encoding.items():
+                for key in (
+                    "dtype", "_FillValue", "scale_factor", "add_offset", "units", "calendar"
+                ):
+                    if key in ds[name].encoding:
+                        options.setdefault(key, ds[name].encoding[key])
+        return encoding
+
     def _setup_encoding(self, ds: xr.Dataset) -> Dict[str, Any]:
         """Setup encoding for Zarr storage."""
         encoding = {}
@@ -1390,7 +1448,7 @@ class ZarrConverter:
                     "chunks": (int(1e6),)
                 }  # Large chunk for append dim
             else:
-                encoding[coord_name] = {"chunks": (int(ds[coord_name].size),)}
+                encoding[coord_name] = {"chunks": ds[coord_name].shape}
 
         return encoding
 

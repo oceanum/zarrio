@@ -301,3 +301,91 @@ MIT License
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
+
+### Guarded serial Datamesh region publication (opt-in)
+
+For an externally reserved, exclusive datasource and a serial writer, set
+`datamesh.guarded_region_writes: true` on `ZarrConverterConfig`. This is a
+separate, fail-closed path for `create_template` and `write_region`, not a change
+in the existing best-effort Datamesh conversion or parallel region workflows.
+It currently requires the tested **Oceanum SDK 1.1.2, xarray 2026.7.0 and
+Zarr 2.18.7** combination (`pip install 'zarrio[datamesh]' 'oceanum==1.1.2'
+'xarray==2026.7.0' 'zarr==2.18.7'`). Newer xarray 2026.9.0 is incompatible
+with this Zarr 2 store interface. The native SDK's session, Zarr client and
+metadata operations are used with a single-attempt HTTP transport. An explicit
+HTTPS service origin, credential, datasource and `t/x/y` coordinate map are
+required; environment gateway overrides and automatic redirect following are
+not used.
+
+Example API sequence (illustrative reserved ID, no credentials in the config
+file; provide the designated token at runtime):
+
+```python
+import os
+import xarray as xr
+from zarrio import ZarrConverter, ZarrConverterConfig
+
+config = ZarrConverterConfig(
+    datamesh={
+        "guarded_region_writes": True,
+        "service": "https://your-approved-datamesh.example",
+        "token": os.environ["DATAMESH_TOKEN"],
+        "datasource": {
+            "id": "reserved-archive",
+            "name": "Reserved archive",
+            "driver": "onzarr",
+            "coordinates": {"t": "time", "x": "longitude", "y": "latitude"},
+        },
+    },
+    time={"global_start": "2023-01-01T06:00:00Z",
+          "global_end": "2023-01-01T18:00:00Z", "freq": "1h"},
+)
+converter = ZarrConverter(config=config)
+# Both files contain only their owned samples, with the same full static grid,
+# data variables, CF attributes and source packing.
+with xr.open_dataset("first.nc") as first:
+    init_receipt = converter.create_template(first, None, compute=False)
+first_receipt = converter.write_region("first.nc", None, region={"time": slice(0, 6)})
+# Caller independently verifies the first region before continuing.
+second_receipt = converter.write_region("second.nc", None, region={"time": slice(6, 13)})
+# Caller independently verifies both regions, their provenance and metadata.
+```
+
+- Supply the full archive time bounds and frequency on each task, an explicit
+  owned half-open time slice for each write, and decoded NetCDF data with
+  original CF encodings. No group/cycle hierarchy, repacking, filtering,
+  rolling cleanup, retry or append is supported in this mode. Initialization
+  uses create-only Zarr mode and requires an empty listing; it writes only
+  metadata and coordinates, with one-sample time chunks for data. Region
+  writes check the exact time axis, dtype/packing, schema and static coordinates
+  and write only owned time chunks. They read back raw values and decoded
+  missing masks before metadata and finalization. Packed NetCDF float32
+  scale/offset may be decoded at float64 precision in Zarr; raw packing is
+  preserved and numerical comparisons should account for decoder precision.
+- Each successful operation returns a `GuardedRegionReceipt` (datasource ID,
+  native session ID, acknowledged metadata status and finalization status).
+  Required metadata uses the **full preallocated archive**, not the region.
+  Metadata must succeed before the one finalizing session-close request (204).
+  An error, unexpected status or uncertain response raises; the client does
+  not try again, finalize on failure, close a failed session at exit, or
+  delete data. The caller must stop, retain the incomplete/unknown archive
+  unlinked, and arrange separate authorized reconciliation. The same converter
+  cannot be reused after failure. No remote abort or rollback is implied.
+- **Client evidence only**: a receipt does not prove atomic create-if-absent,
+  private visibility, authorization/reservation, isolation, server-side
+  durability, rollback, successful independent readback, or overall campaign
+  completeness. The caller must enforce exclusive reservation, one init,
+  non-overlapping serial ownership, no resubmission (including across process
+  boundaries), budgets, and independent earlier/final region and metadata
+  verification. The client assumes native datasource metadata is accessible
+  and patchable before finalization; if not, it fails rather than finalizing
+  first or guessing a registration endpoint. Sessions may remain open until
+  server expiration on failure. No live remote region guarantees are asserted.
+
+The offline tests exercise the real SDK with a recording HTTP adapter (no
+remote service), including one initialization, two owned writes, earlier
+region fidelity, full metadata, error/redirect/timeout propagation and no
+replay. The synthetic fixture follows the 13×8 curvilinear packed grid schema;
+optionally `ZARRIO_RETAINED_GRID=/path/to/local/swangrid.nc` exercises a matching
+independently retained 13-sample source without checking its bytes into the
+repository. Neither fixture establishes live Datamesh behavior.
