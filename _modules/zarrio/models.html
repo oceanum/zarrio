@@ -702,6 +702,9 @@
     <span class="n">service</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="s2">"https://datamesh-v1.oceanum.io"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Datamesh service URL"</span>
     <span class="p">)</span>
+    <span class="n">guarded_region_writes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="kc">False</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Require acknowledged, single-attempt region publication"</span>
+    <span class="p">)</span>
     <span class="n">use_zarr_client</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
         <span class="kc">True</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Whether to use the datamesh zarr client for writing"</span>
     <span class="p">)</span></div>
