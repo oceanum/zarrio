@@ -234,7 +234,22 @@ def check_fidelity(raw, store, stop):
 def test_guarded_serial_regions_have_full_archive_metadata_and_packing(
     transport, regions
 ):
+    from shapely.geometry import box, shape
+
     raw, paths = regions
+    decoded = xr.decode_cf(raw)
+    expected_geometry = box(
+        float(decoded.longitude.min()),
+        float(decoded.latitude.min()),
+        float(decoded.longitude.max()),
+        float(decoded.latitude.max()),
+    )
+    # Compare the complete wire schema to the full source, not to a written region.
+    expected_schema = json.loads(json.dumps(decoded.to_dict(data=False)))
+    for name in decoded.data_vars:
+        if "scale_factor" in raw[name].attrs:
+            # Zarr's JSON scale/offset decode at float64 rather than NetCDF float32.
+            expected_schema["data_vars"][name]["dtype"] = "float64"
     with xr.open_dataset(paths[0]) as first:
         receipt = converter().create_template(first, None)
     assert receipt.session_id == "fixture-session-1"
@@ -274,6 +289,10 @@ def test_guarded_serial_regions_have_full_archive_metadata_and_packing(
         assert pd.Timestamp(meta["tstart"]).tz_localize(None) == TIMES[0]
         assert pd.Timestamp(meta["tend"]).tz_localize(None) == TIMES[-1]
         assert meta["coordinates"] == {"t": "time", "x": "longitude", "y": "latitude"}
+        geometry = shape(json.loads(meta["geom"]))
+        assert geometry.geom_type == "Polygon" and geometry.is_valid
+        assert geometry.equals(expected_geometry)
+        assert meta["schema"] == expected_schema
     # No second initialization or deletion, including from a different instance.
     mutations = len([r for r in transport.requests if r[0] == "POST"])
     with xr.open_dataset(paths[0]) as first, pytest.raises(Exception):
