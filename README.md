@@ -308,8 +308,10 @@ For an externally reserved, exclusive datasource and a serial writer, set
 `datamesh.guarded_region_writes: true` on `ZarrConverterConfig`. This is a
 separate, fail-closed path for `create_template` and `write_region`, not a change
 in the existing best-effort Datamesh conversion or parallel region workflows.
-It currently requires **Oceanum SDK 1.1.2** (`pip install 'zarrio[datamesh]'
-'oceanum==1.1.2'`) and Zarr 2.x. The native SDK's session, Zarr client and
+It currently requires the tested **Oceanum SDK 1.1.2, xarray 2026.7.0 and
+Zarr 2.18.7** combination (`pip install 'zarrio[datamesh]' 'oceanum==1.1.2'
+'xarray==2026.7.0' 'zarr==2.18.7'`). Newer xarray 2026.9.0 is incompatible
+with this Zarr 2 store interface. The native SDK's session, Zarr client and
 metadata operations are used with a single-attempt HTTP transport. An explicit
 HTTPS service origin, credential, datasource and `t/x/y` coordinate map are
 required; environment gateway overrides and automatic redirect following are

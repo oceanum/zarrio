@@ -485,3 +485,15 @@ def test_guarded_metadata_failure_exits_cli_nonzero(
     assert exc.value.code == 1
     assert transport.requests[-1][:2] == ("PATCH", f"/datasource/{ID}/")
     assert transport.finalised == ["fixture-session-1"]
+
+
+def test_guarded_rejects_unsupported_store_stack_before_session(transport, monkeypatch):
+    from importlib.metadata import version
+
+    monkeypatch.setattr(
+        "zarrio.guarded_regions.version",
+        lambda name: "2026.9.0" if name == "xarray" else version(name),
+    )
+    with pytest.raises(ConversionError, match="requires xarray==2026.7.0"):
+        converter().write_region("missing.nc", None, region={"time": slice(0, 6)})
+    assert not transport.requests

@@ -186,8 +186,13 @@ def _settings(
     dm = config.datamesh
     if converter._guarded_failed:
         raise ConversionError("Guarded publication has failed; do not replay")
-    if version("oceanum") != "1.1.2":
-        raise ConversionError("Guarded publication requires oceanum==1.1.2")
+    for package, required in (
+        ("oceanum", "1.1.2"),
+        ("xarray", "2026.7.0"),
+        ("zarr", "2.18.7"),
+    ):
+        if version(package) != required:
+            raise ConversionError(f"Guarded publication requires {package}=={required}")
     if (
         not converter.use_datamesh_zarr_client
         or not dm.token
