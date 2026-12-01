@@ -12,13 +12,6 @@ if str(ROOT) not in sys.path:
 import xarray as xr
 import zarr
 
-# Create proper mock structure for oceanum modules
-# This must be done BEFORE importing zarrio
-oceanum_mock = Mock()
-oceanum_datamesh_mock = Mock()
-oceanum_datamesh_datasource_mock = Mock()
-
-
 # Create a mock Datasource class
 class MockDatasource:
     def __init__(self, id=None, name=None, driver=None, **kwargs):
@@ -29,20 +22,8 @@ class MockDatasource:
             setattr(self, k, v)
 
 
-oceanum_datamesh_datasource_mock.Datasource = MockDatasource
-
-# Set up the module hierarchy properly
-sys.modules["oceanum"] = oceanum_mock
-sys.modules["oceanum.datamesh"] = oceanum_datamesh_mock
-sys.modules["oceanum.datamesh.datasource"] = oceanum_datamesh_datasource_mock
-sys.modules["oceanum.datamesh.zarr"] = Mock()
-sys.modules["oceanum.datamesh.session"] = Mock()
-sys.modules["oceanum.datamesh.exceptions"] = Mock()
-
-# Import zarrio after mocking
 from zarrio.core import ZarrConverter
 from zarrio.models import ZarrConverterConfig, DatameshConfig
-from oceanum.datamesh.datasource import Datasource
 
 
 @pytest.fixture
@@ -50,7 +31,7 @@ def converter_with_group():
     """Yield a ZarrConverter configured to use a datamesh datasource."""
     config = ZarrConverterConfig(
         datamesh=DatameshConfig(
-            datasource=Datasource(id="test-ds", name="Test Datasource", driver="vzarr"),
+            datasource=MockDatasource(id="test-ds", name="Test Datasource", driver="vzarr"),
             token="fake-token",
             service="http://test",
             use_zarr_client=True,

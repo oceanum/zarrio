@@ -159,6 +159,9 @@ class DatameshConfig(BaseModel):
     service: str = Field(
         "https://datamesh-v1.oceanum.io", description="Datamesh service URL"
     )
+    guarded_region_writes: bool = Field(
+        False, description="Require acknowledged, single-attempt region publication"
+    )
     use_zarr_client: bool = Field(
         True, description="Whether to use the datamesh zarr client for writing"
     )
